@@ -1,0 +1,37 @@
+package com.classeve.earslate.session
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class RuntimeStateTest {
+
+    @Test
+    fun `IDLE is not active`() {
+        assertFalse(RuntimeState.IDLE.isActive)
+    }
+
+    @Test
+    fun `all other states are active`() {
+        RuntimeState.entries.filterNot { it == RuntimeState.IDLE }.forEach {
+            assertTrue("$it should be active", it.isActive)
+        }
+    }
+
+    @Test
+    fun `state store starts idle`() {
+        val store = RuntimeStateStore()
+        assertEquals(RuntimeState.IDLE, store.state.value)
+    }
+
+    @Test
+    fun `state store accepts transitions`() {
+        val store = RuntimeStateStore()
+        store.set(RuntimeState.LISTENING)
+        assertEquals(RuntimeState.LISTENING, store.state.value)
+        store.set(RuntimeState.IDLE)
+        assertEquals(RuntimeState.IDLE, store.state.value)
+    }
+
+}

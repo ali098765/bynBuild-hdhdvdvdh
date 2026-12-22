@@ -1,0 +1,33 @@
+*.iml
+.gradle
+.idea
+.DS_Store
+build
+captures
+.externalNativeBuild
+.cxx
+.kotlin/
+local.properties
+*.keystore
+*.jks
+
+
+# Assistant context files — local-only, never on origin.
+AGENTS.md
+.cursor/
+.cursorrules
+.aider*
+.continue/
+.codex-screenshots/
+GEMINI.md
+CONTEXT.md
+
+# Internal Play Console notes never enter the index: an ordinary push of main
+# once republished one to the public mirror, because only a manual delete kept
+# it out.
+play-store-assets/PLAY_STORE_HANDOFF.md
+
+# Local environment files. Never tracked; the .example template is the one exception.
+.env
+.env.*
+!.env.example

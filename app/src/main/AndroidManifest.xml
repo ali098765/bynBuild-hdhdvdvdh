@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!--
+      No BLUETOOTH_CONNECT. Bluetooth earbuds are the intended output route, so
+      it looks like it belongs here, but nothing in the app calls a Bluetooth
+      API: AudioDeviceMonitor reads AudioDeviceInfo.getType() through
+      AudioManager.getDevices(), which is unrestricted, and playback reaches
+      A2DP through normal media routing. Only reading a Bluetooth device's NAME
+      would need the permission, and no screen shows one.
+
+      It was requested at runtime on API 31+ for two releases. A permission a
+      user must decide about, for a capability the app does not exercise, costs
+      trust at the exact moment the app is asking to hear them — and it is a
+      Play data-safety line item for nothing. Do not re-add it without a call
+      site.
+    -->
+
+    <application
+        android:name=".EarslateApplication"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Earslate"
+        tools:targetApi="34">
+
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.Earslate">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- The tile's start: in front for a moment, so the session gets the microphone. -->
+        <activity
+            android:name=".ui.StartActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.Earslate.Start" />
+
+        <service
+            android:name=".service.TranslatorService"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="microphone"
+            android:stopWithTask="false" />
+
+        <service
+            android:name=".service.NotificationControlService"
+            android:enabled="true"
+            android:exported="false"
+            android:stopWithTask="false" />
+
+        <service
+            android:name=".service.TranslatorTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_launcher_foreground"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.quicksettings.ACTIVE_TILE"
+                android:value="true" />
+        </service>
+
+        <!-- The commit this build came from, stamped by the release gates. -->
+        <meta-data
+            android:name="app.classeve.commit"
+            android:value="${classeveCommit}" />
+    </application>
+</manifest>

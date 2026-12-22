@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">earslate</string>
+    <string name="app_tagline">Live speech translator</string>
+
+    <!-- Main screen -->
+    <string name="hero_headline">Live speech\ntranslator.</string>
+    <string name="hero_body">Listen continuously. Translate nearby speech into %1$s. Hear it back through earbuds or speaker.</string>
+    <string name="label_settings">SETTINGS</string>
+
+    <!-- Status labels -->
+    <string name="status_idle">Idle</string>
+    <string name="status_bootstrapping">Preparing</string>
+    <string name="status_connecting">Connecting</string>
+    <string name="status_listening">Listening</string>
+    <string name="status_playing">Translating</string>
+    <string name="status_microphone_taken">No microphone</string>
+    <string name="status_reconnecting">Reconnecting</string>
+    <string name="microphone_taken">earslate cannot hear: a call or another app has the microphone, or it is switched off. Translating carries on when it is back.</string>
+
+    <!-- Route labels -->
+    <string name="route_bluetooth">BLUETOOTH</string>
+    <string name="route_wired">WIRED</string>
+    <string name="route_speaker">SPEAKER</string>
+    <string name="route_unknown">ROUTE</string>
+    <string name="route_speaker_turns">On speaker, the translation waits for a pause. Earbuds give it live.</string>
+
+    <!-- Actions -->
+    <string name="action_start">Start listening</string>
+    <string name="action_stop">Stop</string>
+
+    <!-- Audio-egress prominent disclosure (Google Play User Data policy) -->
+    <string name="audio_disclosure_title">How your audio is used</string>
+    <string name="audio_disclosure_body">To translate, earslate sends captured audio over an encrypted connection directly to your selected provider, Gemini or OpenAI. That provider processes the audio in real time under its terms. ClassEve never receives or stores the audio. Tap I agree to allow this, or open our privacy policy to learn more.</string>
+    <string name="audio_disclosure_agree">I agree</string>
+    <string name="audio_disclosure_decline">Not now</string>
+    <string name="audio_disclosure_privacy">Privacy policy</string>
+
+    <!-- Notification -->
+    <string name="notification_channel_name">Translator runtime</string>
+    <string name="notification_channel_description">Keeps the translator active while the screen is off.</string>
+    <string name="notification_action_stop">Stop</string>
+
+    <!-- Updates: from Google Play for a Play copy, from classeve.com for a copy downloaded there -->
+    <string name="update_required_title">Update earslate</string>
+    <string name="update_required_play">This version needs the update before it can translate again. It comes from Google Play.</string>
+    <string name="update_required_site">This version needs the update before it can translate again. It comes from classeve.com.</string>
+    <string name="update_action_play">Update</string>
+    <string name="update_action_site">Get the update</string>
+    <string name="update_ready">An update is ready.</string>
+    <string name="update_restart">Restart</string>
+    <string name="update_available">earslate %1$s is out.</string>
+    <string name="update_get">Get it</string>
+    <string name="update_later">Later</string>
+</resources>

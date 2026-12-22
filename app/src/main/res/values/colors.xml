@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!--
+      Only the two colours the resource system itself needs: the window
+      background (themes.xml) and the launcher-icon ember (ic_launcher_background).
+      The full CLASSEVE brand palette lives in ui/theme/Color.kt as Compose
+      tokens; the app draws itself from there, so an XML mirror was 35 dead
+      entries. Add one here only when a manifest/theme/drawable actually needs it.
+    -->
+    <color name="earslate_bg_canvas">#FF1A1612</color>
+    <color name="earslate_ember">#FFC2410C</color>
+
+</resources>
